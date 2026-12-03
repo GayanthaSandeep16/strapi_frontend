@@ -1,21 +1,7 @@
-# Strapi Showcase
+# CCP 60th Anniversary (proposal demo)
 
-Small React + Vite + TypeScript + Tailwind front end for a Strapi 5 CMS.
+Next.js + Tailwind frontend. Content from Strapi (`NEXT_PUBLIC_STRAPI_URL`, default http://localhost:1337); falls back to `lib/mock.ts` if Strapi is down.
 
-## Run
-```
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # type-check + production build
-```
-Config in `.env`: `VITE_STRAPI_URL=http://localhost:1337` (Strapi must be running; read endpoints must be public).
+    npm i && npm run dev
 
-## Pages → endpoints
-| Page | Endpoint |
-|---|---|
-| `/` | `/api/articles` and `/api/products` (`filters[featured]`) |
-| `/articles` | `/api/articles` (search, category, tag, pagination), `/api/categories`, `/api/tags` |
-| `/articles/:slug` | `/api/articles?filters[slug][$eq]=…&populate… |
-| `/products` | `/api/products` (category filter), `/api/categories` |
-| `/products/:slug` | `/api/products?filters[slug][$eq]=…` |
-| footer | `meta.pagination.total` of articles and products |
+Countdown date: `lib/config.ts`. Placeholder logo: `components/Logo.tsx`.

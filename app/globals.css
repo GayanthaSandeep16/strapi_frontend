@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* 60% white / 30% maroon / 10% teal */
+@theme {
+  --color-maroon: #7b1e2e;
+  --color-maroon-dark: #561321;
+  --color-teal: #1b8a8f;
+  --color-teal-dark: #146b70;
+  --color-cream: #faf7f5;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { color: #2a2024; background: #fff; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Styles for CMS rich-text HTML (see Body in components/ui.tsx) */
+.rich > * + * { margin-top: 1.25rem; }
+.rich h1, .rich h2, .rich h3, .rich h4 { font-family: var(--font-serif, serif); font-size: 1.5rem; line-height: 1.3; margin-top: 2rem; }
+.rich ul { list-style: disc; padding-left: 1.5rem; }
+.rich ol { list-style: decimal; padding-left: 1.5rem; }
+.rich a { color: var(--color-teal, #0f766e); text-decoration: underline; }
+.rich img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+.rich strong { font-weight: 600; }
+.font-serif { font-variant-numeric: lining-nums; }
