@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { PageHead, fmt } from '@/components/ui'
 import { getEvents } from '@/lib/strapi'
+import { REGISTER_URL } from '@/lib/config'
 
 export const metadata = { title: 'Events · CCP' }
 
@@ -28,7 +29,7 @@ export default async function Events({ searchParams }: { searchParams: Promise<{
               <h2 className="font-serif text-2xl">{e.title}</h2>
               <p className="text-sm text-black/60">{new Date(e.startDate).toLocaleTimeString('en-GB', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit' })} · {e.venue}</p>
               <p className="mt-2">{e.description}</p>
-              {e.registrationUrl && <a href={e.registrationUrl} className="mt-3 inline-block rounded bg-teal px-4 py-2 text-sm font-semibold text-white hover:bg-teal-dark">Register</a>}
+              <a href={e.registrationUrl ?? REGISTER_URL} className="mt-3 inline-block rounded bg-teal px-4 py-2 text-sm font-semibold text-white hover:bg-teal-dark">Register</a>
             </div>
           </div>
         ))}

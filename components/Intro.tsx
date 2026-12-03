@@ -25,7 +25,7 @@ export default function Intro() {
         >
           <div className="relative h-56 w-56">
             <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden>
-              <motion.circle cx="50" cy="50" r="46" fill="none" stroke="#1b8a8f" strokeWidth="2.5" strokeLinecap="round"
+              <motion.circle cx="50" cy="50" r="46" fill="none" stroke="#1b5771" strokeWidth="2.5" strokeLinecap="round"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
               <motion.circle cx="50" cy="50" r="38" fill="none" stroke="white" strokeWidth="1" opacity={0.5}
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.3, ease: 'easeInOut' }} />

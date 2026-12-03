@@ -2,11 +2,11 @@
 
 /* 60% white / 30% maroon / 10% teal */
 @theme {
-  --color-maroon: #7b1e2e;
-  --color-maroon-dark: #561321;
-  --color-teal: #1b8a8f;
-  --color-teal-dark: #146b70;
-  --color-cream: #faf7f5;
+  --color-maroon: #7e0516;
+  --color-maroon-dark: #5a0310;
+  --color-teal: #1b5771;
+  --color-teal-dark: #134259;
+  --color-cream: #ffffff;
   --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
 }

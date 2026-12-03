@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 export interface Photo { src: string; alt?: string; caption?: string }
 
 // Bento mosaic (first photo large) + keyboard-friendly lightbox.
-const SPAN = ['sm:col-span-2 sm:row-span-2', '', '', 'sm:col-span-2', 'sm:col-span-2', 'sm:col-span-2'] // fills a 4x3 grid exactly with 6 photos
+const SPAN = ['col-span-2 row-span-2', '', '', '', ''] // one big photo left, 2x2 right (5 photos)
 export default function PhotoWall({ photos, bento = true }: { photos: Photo[]; bento?: boolean }) {
   const [open, setOpen] = useState<number | null>(null)
   const n = photos.length
@@ -21,13 +21,16 @@ export default function PhotoWall({ photos, bento = true }: { photos: Photo[]; b
 
   return (
     <>
-      <div className={`grid grid-cols-2 gap-3 sm:grid-cols-4 ${bento ? 'sm:auto-rows-[200px]' : 'sm:auto-rows-[220px]'} auto-rows-[160px]`}>
+      <div className={`grid grid-cols-2 gap-4 sm:grid-cols-4 ${bento ? 'sm:auto-rows-[220px]' : 'sm:auto-rows-[220px]'} auto-rows-[180px]`}>
         {photos.map((p, i) => (
           <button key={p.src + i} onClick={() => setOpen(i)} aria-label={`Open photo ${i + 1}`}
             className={`group relative overflow-hidden rounded-xl bg-maroon-dark ${bento ? SPAN[i % SPAN.length] : ''}`}>
-            <Image src={p.src} alt={p.alt ?? ''} fill sizes="(min-width:640px) 25vw, 50vw" className="object-cover transition duration-700 group-hover:scale-110" />
-            <span className="absolute inset-0 bg-gradient-to-t from-maroon-dark/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-            {p.caption && <span className="absolute bottom-3 left-3 right-3 translate-y-2 text-left text-sm font-medium text-white opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">{p.caption}</span>}
+            <Image src={p.src} alt={p.alt ?? ''} fill sizes="(min-width:640px) 25vw, 50vw" className="object-cover" />
+            <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-4 py-3 text-left text-sm font-medium text-white">
+              <span className="absolute inset-0 origin-left scale-x-0 bg-maroon/[.88] transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              <span className="relative truncate opacity-0 transition-opacity duration-300 group-hover:opacity-100">CCP highlights{p.caption && p.caption.toLowerCase() !== 'ccp highlights' ? ` · ${p.caption}` : ''}</span>
+              <span className="relative shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">View photo →</span>
+            </span>
           </button>
         ))}
       </div>
