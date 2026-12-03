@@ -11,6 +11,7 @@
   --font-sans: var(--font-body), system-ui, sans-serif;
 }
 
+@keyframes marquee { to { transform: translateX(-50%); } }
 html { scroll-behavior: smooth; }
 body { color: #2a2024; background: #fff; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

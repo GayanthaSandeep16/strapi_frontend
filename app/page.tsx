@@ -10,6 +10,13 @@ import { albumPhotos, getAlbums, getEvents, getNews } from '@/lib/strapi'
 
 
 const H2 = 'font-serif text-3xl font-medium leading-tight text-maroon sm:text-4xl'
+const WISHES = [
+  { name: 'Dr. Harini', role: 'Prime Minister of Sri Lanka', quote: 'Sixty years of service to internal medicine is a proud milestone for our nation. My warmest congratulations to every member of the College.' },
+  { name: 'Dr. K. Fernando', role: 'Minister of Health, Sri Lanka', quote: 'The Ceylon College of Physicians has shaped generations of clinicians. I wish you many more years of excellence and care.' },
+  { name: 'Prof. S. Wickramasinghe', role: 'Director General of Health Services', quote: 'Your commitment to education and patient care strengthens our entire health system. Congratulations on this diamond anniversary.' },
+  { name: 'Prof. J. Whitfield', role: 'President, Royal College of Physicians, London', quote: 'We value our long friendship with the Ceylon College of Physicians and look forward to many more years of collaboration.' },
+  { name: 'Prof. R. Nair', role: 'Professor of Medicine, overseas university', quote: 'It has been an honour to work with your Fellows. Best wishes on sixty years of advancing medicine in Sri Lanka.' },
+]
 const LINK = 'text-sm font-medium text-teal hover:text-teal-dark'
 
 export default async function Home() {
@@ -57,6 +64,29 @@ export default async function Home() {
           <Countdown />
         </div>
       </div>
+
+      {/* Wishes */}
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <h2 className={H2}>Wishes for our 60th year</h2>
+        <p className="mt-2 max-w-[60ch] text-black/60">Messages from leaders in government, medicine and education, at home and abroad.</p>
+        {/* Endless marquee: the list is rendered twice and the track slides by exactly one copy. Pauses on hover. */}
+        <div className="group mt-10 overflow-hidden motion-reduce:overflow-x-auto">
+          <div className="flex w-max animate-[marquee_50s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[0, 1].map(copy => WISHES.map(w => (
+              <figure key={copy + w.name} aria-hidden={copy === 1} className="mr-6 flex w-[85vw] max-w-sm shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
+                <div className="flex-1 p-6">
+                  <span className="font-serif text-5xl leading-none text-maroon/30" aria-hidden>“</span>
+                  <blockquote className="mt-2 text-lg leading-relaxed text-black/75">{w.quote}</blockquote>
+                </div>
+                <figcaption className="bg-maroon px-6 py-4 text-white">
+                  <p className="font-serif text-lg font-medium">{w.name}</p>
+                  <p className="text-sm text-white/80">{w.role}</p>
+                </figcaption>
+              </figure>
+            )))}
+          </div>
+        </div>
+      </section>
 
       {/* News */}
       <section className="mx-auto max-w-6xl px-5 py-24">
