@@ -5,6 +5,7 @@ const config: NextConfig = {
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== 'production',
     remotePatterns: [
     { protocol: 'http', hostname: 'localhost' },
+    { protocol: 'https', hostname: 'strapi.highparkhotel.com' },
     { protocol: 'https', hostname: 'ccp.lk' },
     { protocol: 'https', hostname: '*.wp.com' },
   ] },
